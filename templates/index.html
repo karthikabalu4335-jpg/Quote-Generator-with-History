@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quote Generator | Words to Inspire</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <main class="page-shell">
+        <header class="site-header">
+            <div class="brand-mark">Q.</div>
+            <div>
+                <p class="eyebrow">A LITTLE INSPIRATION</p>
+                <h1>Words to live by.</h1>
+            </div>
+        </header>
+
+        <section class="quote-card" aria-live="polite">
+            <div class="quote-symbol">“</div>
+            <p id="quote-text" class="quote-text">Your next dose of inspiration is just a click away.</p>
+            <p id="quote-author" class="quote-author">— Quote Generator</p>
+            <button id="new-quote-btn" class="primary-button" type="button">
+                <span class="button-icon">✦</span>
+                New Quote
+            </button>
+            <p id="status-message" class="status-message" role="status"></p>
+        </section>
+
+        <section class="history-section">
+            <div class="section-heading">
+                <div>
+                    <p class="eyebrow">SAVED MOMENTS</p>
+                    <h2>Your quote history</h2>
+                </div>
+                <span id="history-count" class="history-count">0 saved</span>
+            </div>
+            <div id="history-list" class="history-list">
+                <p class="empty-state">Your saved quotes will appear here.</p>
+            </div>
+        </section>
+
+        <footer>Made for curious minds · Quotes provided by DummyJSON</footer>
+    </main>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

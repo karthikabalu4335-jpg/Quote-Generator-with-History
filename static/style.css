@@ -1,0 +1,192 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap');
+
+:root {
+    --ink: #24231f;
+    --muted: #77736b;
+    --paper: #f7f5ef;
+    --card: #fffefa;
+    --accent: #8c6847;
+    --accent-dark: #705136;
+    --line: #e9e4d9;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background:
+        radial-gradient(circle at 10% 5%, rgba(196, 174, 143, .18), transparent 28rem),
+        var(--paper);
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+}
+
+.page-shell {
+    width: min(900px, calc(100% - 40px));
+    margin: 0 auto;
+    padding: 52px 0 30px;
+}
+
+.site-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 34px;
+}
+
+.brand-mark {
+    width: 54px;
+    height: 54px;
+    display: grid;
+    place-items: center;
+    border-radius: 16px;
+    background: var(--ink);
+    color: white;
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+}
+
+.eyebrow {
+    margin: 0 0 7px;
+    color: var(--accent);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.site-header h1, h2 {
+    margin: 0;
+    font-family: 'Playfair Display', serif;
+    font-weight: 600;
+}
+
+.site-header h1 { font-size: clamp(25px, 5vw, 36px); }
+
+.quote-card {
+    position: relative;
+    overflow: hidden;
+    padding: 52px clamp(24px, 7vw, 76px) 42px;
+    border: 1px solid var(--line);
+    border-radius: 24px;
+    background: var(--card);
+    text-align: center;
+    box-shadow: 0 18px 55px rgba(56, 45, 31, .07);
+}
+
+.quote-symbol {
+    height: 55px;
+    color: #c8b397;
+    font-family: 'Playfair Display', serif;
+    font-size: 86px;
+    line-height: 1;
+}
+
+.quote-text {
+    max-width: 680px;
+    min-height: 90px;
+    margin: 22px auto 18px;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(23px, 4vw, 34px);
+    line-height: 1.45;
+}
+
+.quote-author {
+    margin: 0 0 30px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.primary-button {
+    border: 0;
+    border-radius: 999px;
+    padding: 14px 25px;
+    background: var(--accent);
+    color: white;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background .2s, transform .2s;
+}
+
+.primary-button:hover { background: var(--accent-dark); transform: translateY(-2px); }
+.primary-button:disabled { opacity: .65; cursor: wait; transform: none; }
+.button-icon { margin-right: 7px; }
+
+.status-message {
+    min-height: 18px;
+    margin: 14px 0 0;
+    color: #a34b3d;
+    font-size: 12px;
+}
+
+.history-section { margin-top: 48px; }
+
+.section-heading {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.section-heading h2 { font-size: 25px; }
+
+.history-count {
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    color: var(--muted);
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.history-list { display: grid; gap: 12px; }
+
+.history-item {
+    padding: 19px 22px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: rgba(255, 254, 250, .8);
+}
+
+.history-item p {
+    margin: 0 0 10px;
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.history-item .history-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    color: var(--muted);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 11px;
+}
+
+.empty-state {
+    padding: 26px;
+    border: 1px dashed #d9d0c2;
+    border-radius: 15px;
+    color: var(--muted);
+    text-align: center;
+    font-size: 14px;
+}
+
+footer {
+    margin-top: 42px;
+    color: #999287;
+    font-size: 11px;
+    text-align: center;
+}
+
+@media (max-width: 560px) {
+    .page-shell { width: min(100% - 28px, 900px); padding-top: 30px; }
+    .quote-card { padding: 38px 20px 28px; }
+    .section-heading h2 { font-size: 22px; }
+    .history-item .history-meta { flex-direction: column; gap: 5px; }
+}
